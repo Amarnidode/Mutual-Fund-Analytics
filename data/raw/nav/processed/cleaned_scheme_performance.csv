@@ -1,0 +1,26 @@
+perf = pd.read_csv(
+    "data/raw/scheme_performance.csv"
+)
+
+return_cols = [
+    'return_1y',
+    'return_3y',
+    'return_5y'
+]
+
+for col in return_cols:
+    perf[col] = pd.to_numeric(
+        perf[col],
+        errors='coerce'
+    )
+
+anomalies = perf[
+    (perf['expense_ratio'] < 0.1)
+    |
+    (perf['expense_ratio'] > 2.5)
+]
+
+perf.to_csv(
+    "data/processed/cleaned_scheme_performance.csv",
+    index=False
+)
